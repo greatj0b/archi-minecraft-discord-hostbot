@@ -11,6 +11,10 @@ cursor = conn.cursor()
 
 cursor.execute("CREATE TABLE IF NOT EXISTS instances (id INTEGER PRIMARY KEY, dns TEXT, shortname TEXT, port INTEGER, status TEXT)")
 
+# FORMATTING EXAMPLE FOR instances
+# ('DNS', 'ShortName', Port, 'StatusOfTunnel')
+# DNS and Port MUST BE CREATED IN PLAYIT.GG FIRST
+
 instances = [
     ('server1.gl.joinmc.link', 'server1', 25591, 'FREE'),
     ('server2.gl.joinmc.link', 'server2', 25592, 'FREE'),

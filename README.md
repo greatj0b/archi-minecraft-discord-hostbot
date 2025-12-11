@@ -13,8 +13,11 @@ docker run --name playit-agent --rm -d --net=host -e SECRET_KEY=GetThisFromThePl
 copy .env.example to .env and modify with your key & admin role name. admin role name will NOT be the role ID, it will be the human-friendly name (eg. "Archipelago Admin")
 
 python3 ./bot.py
+
 (can be daemonized with systemd)
 
 available commands:
+
 (/apmc_host apmc_file) - starts everything
+
 (/apmc_end instance_name) - kills/removes an existing session. this will delete all files associated with that session
