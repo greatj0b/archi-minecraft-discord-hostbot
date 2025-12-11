@@ -1,0 +1,29 @@
+# Modify this file with your playit.gg tunnels.
+# You can have a max of 4 tunnels on a free playit.gg account.
+# You will also need a playit.gg agent on your host server, I run mine in a Docker container:
+# docker run --name playit-agent --rm -d --net=host -e SECRET_KEY=GetThisFromThePlayitWebsite ghcr.io/playit-cloud/playit-agent:0.16
+# This will only need to be ran once
+
+import sqlite3
+
+conn = sqlite3.connect('server-instances.db')
+cursor = conn.cursor()
+
+cursor.execute("CREATE TABLE IF NOT EXISTS instances (id INTEGER PRIMARY KEY, dns TEXT, shortname TEXT, port INTEGER, status TEXT)")
+
+instances = [
+    ('server1.gl.joinmc.link', 'server1', 25591, 'FREE'),
+    ('server2.gl.joinmc.link', 'server2', 25592, 'FREE'),
+    ('server3.gl.joinmc.link', 'server3', 25593, 'FREE'),
+    ('server4.gl.joinmc.link', 'server4', 25594, 'FREE')]
+
+cursor.executemany("INSERT INTO instances (dns, shortname, port, status) VALUES (?, ?, ?, ?)", instances)
+
+conn.commit()
+
+cursor.execute("SELECT * FROM instances")
+rows = cursor.fetchall()
+for row in rows:
+    print(row)
+
+conn.close()

@@ -1,0 +1,19 @@
+services:
+  mc:
+    container_name: ${MC_CONTAINER_NAME}
+    image: itzg/minecraft-server
+    ports:
+      - "${MC_PORT}:25565"
+    environment:
+      EULA: "TRUE"
+      TYPE: "FORGE"
+      VERSION: 1.20.4
+      MODS_FILE: /extras/mods.txt
+      REMOVE_OLD_MODS: "true"
+    tty: true
+    stdin_open: true
+    restart: unless-stopped
+    volumes:
+      - ./minecraft-data:/data
+      - ./mods.txt:/extras/mods.txt:ro
+      - ./${APMC_FILE_NAME}:/data/APData/${APMC_FILE_NAME}
